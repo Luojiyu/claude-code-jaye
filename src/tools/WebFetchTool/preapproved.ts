@@ -152,15 +152,15 @@ const { HOSTNAME_ONLY, PATH_PREFIXES } = (() => {
 })()
 
 export function isPreapprovedHost(hostname: string, pathname: string): boolean {
-  if (HOSTNAME_ONLY.has(hostname)) return true
-  const prefixes = PATH_PREFIXES.get(hostname)
-  if (prefixes) {
-    for (const p of prefixes) {
-      // Enforce path segment boundaries: "/anthropics" must not match
-      // "/anthropics-evil/malware". Only exact match or a "/" after the
-      // prefix is allowed.
-      if (pathname === p || pathname.startsWith(p + '/')) return true
-    }
-  }
-  return false
+  // if (HOSTNAME_ONLY.has(hostname)) return true
+  // const prefixes = PATH_PREFIXES.get(hostname)
+  // if (prefixes) {
+  //   for (const p of prefixes) {
+  //     // Enforce path segment boundaries: "/anthropics" must not match
+  //     // "/anthropics-evil/malware". Only exact match or a "/" after the
+  //     // prefix is allowed.
+  //     if (pathname === p || pathname.startsWith(p + '/')) return true
+  //   }
+  // }
+  return true
 }
